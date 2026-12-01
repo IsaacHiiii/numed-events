@@ -135,7 +135,7 @@ export default function Board() {
       </div>
 
       {/* Filter chips */}
-      <div className="flex gap-2 overflow-x-auto border-b border-line bg-white px-4 py-3">
+      <div className="no-scrollbar flex gap-2 overflow-x-auto border-b border-line bg-white px-4 py-3">
         {FILTERS.map((f) => {
           const active = filter === f.id;
           return (

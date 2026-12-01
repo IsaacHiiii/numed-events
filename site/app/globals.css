@@ -24,3 +24,11 @@
 body {
   font-family: var(--font-sans), system-ui, sans-serif;
 }
+
+/* Hide scrollbars on the filter chip row (still scrolls by drag/swipe) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
