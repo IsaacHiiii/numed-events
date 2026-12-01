@@ -165,7 +165,7 @@ function Board() {
                                 children: "NUMed Student Association"
                             }, void 0, false, {
                                 fileName: "[project]/components/board.tsx",
-                                lineNumber: 95,
+                                lineNumber: 97,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -174,13 +174,13 @@ function Board() {
                                 children: "For societies"
                             }, void 0, false, {
                                 fileName: "[project]/components/board.tsx",
-                                lineNumber: 98,
+                                lineNumber: 100,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/board.tsx",
-                        lineNumber: 94,
+                        lineNumber: 96,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
@@ -188,7 +188,7 @@ function Board() {
                         children: "NUMed Events"
                     }, void 0, false, {
                         fileName: "[project]/components/board.tsx",
-                        lineNumber: 105,
+                        lineNumber: 107,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -196,13 +196,13 @@ function Board() {
                         children: "Everything happening on campus, in one place"
                     }, void 0, false, {
                         fileName: "[project]/components/board.tsx",
-                        lineNumber: 106,
+                        lineNumber: 108,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/board.tsx",
-                lineNumber: 93,
+                lineNumber: 95,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -213,7 +213,7 @@ function Board() {
                         children: "List"
                     }, void 0, false, {
                         fileName: "[project]/components/board.tsx",
-                        lineNumber: 113,
+                        lineNumber: 115,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -222,13 +222,13 @@ function Board() {
                         children: "Calendar"
                     }, void 0, false, {
                         fileName: "[project]/components/board.tsx",
-                        lineNumber: 116,
+                        lineNumber: 118,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/board.tsx",
-                lineNumber: 112,
+                lineNumber: 114,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -241,13 +241,13 @@ function Board() {
                         children: f.label
                     }, f.id, false, {
                         fileName: "[project]/components/board.tsx",
-                        lineNumber: 129,
+                        lineNumber: 131,
                         columnNumber: 13
                     }, this);
                 })
             }, void 0, false, {
                 fileName: "[project]/components/board.tsx",
-                lineNumber: 125,
+                lineNumber: 127,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
@@ -258,7 +258,7 @@ function Board() {
                         children: "No upcoming events here yet. Check back soon!"
                     }, void 0, false, {
                         fileName: "[project]/components/board.tsx",
-                        lineNumber: 147,
+                        lineNumber: 149,
                         columnNumber: 11
                     }, this) : byDay.map(([date, events])=>{
                         const { weekday, rest } = dayLabel(date);
@@ -273,7 +273,7 @@ function Board() {
                                             children: weekday
                                         }, void 0, false, {
                                             fileName: "[project]/components/board.tsx",
-                                            lineNumber: 156,
+                                            lineNumber: 158,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -284,13 +284,13 @@ function Board() {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/board.tsx",
-                                            lineNumber: 157,
+                                            lineNumber: 159,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/board.tsx",
-                                    lineNumber: 155,
+                                    lineNumber: 157,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
@@ -311,7 +311,7 @@ function Board() {
                                                                 children: e.society
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/board.tsx",
-                                                                lineNumber: 167,
+                                                                lineNumber: 169,
                                                                 columnNumber: 27
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -319,7 +319,7 @@ function Board() {
                                                                 children: e.title
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/board.tsx",
-                                                                lineNumber: 170,
+                                                                lineNumber: 172,
                                                                 columnNumber: 27
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -331,13 +331,13 @@ function Board() {
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/components/board.tsx",
-                                                                lineNumber: 173,
+                                                                lineNumber: 175,
                                                                 columnNumber: 27
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/board.tsx",
-                                                        lineNumber: 163,
+                                                        lineNumber: 165,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -358,7 +358,7 @@ function Board() {
                                                                                 children: initials(e.society)
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/components/board.tsx",
-                                                                                lineNumber: 180,
+                                                                                lineNumber: 182,
                                                                                 columnNumber: 31
                                                                             }, this),
                                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -366,13 +366,13 @@ function Board() {
                                                                                 children: e.society
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/components/board.tsx",
-                                                                                lineNumber: 189,
+                                                                                lineNumber: 191,
                                                                                 columnNumber: 31
                                                                             }, this)
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/components/board.tsx",
-                                                                        lineNumber: 179,
+                                                                        lineNumber: 181,
                                                                         columnNumber: 29
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -384,13 +384,13 @@ function Board() {
                                                                         children: e.category
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/board.tsx",
-                                                                        lineNumber: 191,
+                                                                        lineNumber: 193,
                                                                         columnNumber: 29
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/components/board.tsx",
-                                                                lineNumber: 178,
+                                                                lineNumber: 180,
                                                                 columnNumber: 27
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -398,7 +398,7 @@ function Board() {
                                                                 children: e.title
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/board.tsx",
-                                                                lineNumber: 201,
+                                                                lineNumber: 203,
                                                                 columnNumber: 27
                                                             }, this),
                                                             e.status === "Cancelled" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -406,7 +406,7 @@ function Board() {
                                                                 children: "Cancelled"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/board.tsx",
-                                                                lineNumber: 205,
+                                                                lineNumber: 207,
                                                                 columnNumber: 29
                                                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
                                                                 children: [
@@ -428,27 +428,27 @@ function Board() {
                                                                                         r: "9"
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/components/board.tsx",
-                                                                                        lineNumber: 212,
+                                                                                        lineNumber: 214,
                                                                                         columnNumber: 35
                                                                                     }, this),
                                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
                                                                                         d: "M12 7v5l3 2"
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/components/board.tsx",
-                                                                                        lineNumber: 213,
+                                                                                        lineNumber: 215,
                                                                                         columnNumber: 35
                                                                                     }, this)
                                                                                 ]
                                                                             }, void 0, true, {
                                                                                 fileName: "[project]/components/board.tsx",
-                                                                                lineNumber: 211,
+                                                                                lineNumber: 213,
                                                                                 columnNumber: 33
                                                                             }, this),
                                                                             time12(e.startTime)
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/components/board.tsx",
-                                                                        lineNumber: 210,
+                                                                        lineNumber: 212,
                                                                         columnNumber: 31
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -467,7 +467,7 @@ function Board() {
                                                                                         d: "M12 21s-7-5.1-7-11a7 7 0 1 1 14 0c0 5.9-7 11-7 11Z"
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/components/board.tsx",
-                                                                                        lineNumber: 219,
+                                                                                        lineNumber: 221,
                                                                                         columnNumber: 35
                                                                                     }, this),
                                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -476,54 +476,54 @@ function Board() {
                                                                                         r: "2.5"
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/components/board.tsx",
-                                                                                        lineNumber: 220,
+                                                                                        lineNumber: 222,
                                                                                         columnNumber: 35
                                                                                     }, this)
                                                                                 ]
                                                                             }, void 0, true, {
                                                                                 fileName: "[project]/components/board.tsx",
-                                                                                lineNumber: 218,
+                                                                                lineNumber: 220,
                                                                                 columnNumber: 33
                                                                             }, this),
                                                                             e.venue
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/components/board.tsx",
-                                                                        lineNumber: 217,
+                                                                        lineNumber: 219,
                                                                         columnNumber: 31
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/components/board.tsx",
-                                                                lineNumber: 209,
+                                                                lineNumber: 211,
                                                                 columnNumber: 29
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/board.tsx",
-                                                        lineNumber: 177,
+                                                        lineNumber: 179,
                                                         columnNumber: 25
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/board.tsx",
-                                                lineNumber: 162,
+                                                lineNumber: 164,
                                                 columnNumber: 23
                                             }, this)
                                         }, e.id, false, {
                                             fileName: "[project]/components/board.tsx",
-                                            lineNumber: 161,
+                                            lineNumber: 163,
                                             columnNumber: 21
                                         }, this))
                                 }, void 0, false, {
                                     fileName: "[project]/components/board.tsx",
-                                    lineNumber: 159,
+                                    lineNumber: 161,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, date, true, {
                             fileName: "[project]/components/board.tsx",
-                            lineNumber: 154,
+                            lineNumber: 156,
                             columnNumber: 15
                         }, this);
                     }),
@@ -532,19 +532,19 @@ function Board() {
                         children: "This site stores event details and society contact emails only. No student data is collected. Questions? Contact the Student Association."
                     }, void 0, false, {
                         fileName: "[project]/components/board.tsx",
-                        lineNumber: 237,
+                        lineNumber: 239,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/board.tsx",
-                lineNumber: 145,
+                lineNumber: 147,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/board.tsx",
-        lineNumber: 91,
+        lineNumber: 93,
         columnNumber: 5
     }, this);
 }

@@ -1,8 +1,10 @@
 {
   "/_global-error/page": "app/_global-error/page.js",
   "/_not-found/page": "app/_not-found/page.js",
+  "/add-event/page": "app/add-event/page.js",
   "/event/[id]/page": "app/event/[id]/page.js",
   "/favicon.ico/route": "app/favicon.ico/route.js",
+  "/my-events/page": "app/my-events/page.js",
   "/page": "app/page.js",
   "/societies/page": "app/societies/page.js"
 }

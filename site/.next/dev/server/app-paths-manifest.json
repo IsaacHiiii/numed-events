@@ -1,3 +1,6 @@
 {
-  "/page": "app/page.js"
+  "/add-event/page": "app/add-event/page.js",
+  "/my-events/page": "app/my-events/page.js",
+  "/page": "app/page.js",
+  "/societies/page": "app/societies/page.js"
 }

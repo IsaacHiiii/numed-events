@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CATEGORY_STYLES, EVENTS, POSTER_COLOURS, type Category, type Event } from "@/lib/events";
+import { getAllEvents } from "@/lib/store";
+import { FloatingAddEvent } from "@/components/floating-add";
 
 const FILTERS: {
   id: string;
@@ -56,6 +58,17 @@ function initials(society: string): string {
 
 export default function Board() {
   const [filter, setFilter] = useState("all");
+  const [liveEvents, setLiveEvents] = useState<Event[]>(EVENTS);
+
+  // Pick up events submitted/edited in the demo store (stage 2); falls back to seed data.
+  useEffect(() => {
+    const stored = getAllEvents();
+    if (stored.length) {
+      const byId = new Map(EVENTS.map((e) => [e.id, e]));
+      for (const e of stored) byId.set(e.id, e);
+      setLiveEvents([...byId.values()]);
+    }
+  }, []);
 
   const shown = useMemo(() => {
     const now = new Date();
@@ -64,7 +77,7 @@ export default function Board() {
     weekEnd.setDate(weekEnd.getDate() + 7);
     const active = FILTERS.find((f) => f.id === filter);
 
-    return EVENTS.filter((e) => {
+    return liveEvents.filter((e) => {
       if (e.status !== "Approved" && e.status !== "Cancelled") return false;
       if (!isUpcoming(e, now)) return false;
       if (active?.categories && !active.categories.includes(e.category)) return false;
@@ -75,7 +88,7 @@ export default function Board() {
       }
       return true;
     }).sort((a, b) => `${a.date}T${a.startTime}`.localeCompare(`${b.date}T${b.startTime}`));
-  }, [filter]);
+  }, [filter, liveEvents]);
 
   // Group by day for the "Thursday / 3 Dec" headings.
   const byDay = useMemo(() => {
@@ -239,6 +252,8 @@ export default function Board() {
           collected. Questions? Contact the Student Association.
         </p>
       </main>
+
+      <FloatingAddEvent />
     </div>
   );
 }
