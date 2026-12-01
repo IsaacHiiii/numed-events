@@ -60,7 +60,7 @@ P0 must ship by 8 Dec; P1 only if P0 is done and working; P2 is after the hackat
 | Priority | Feature | Role | Notes |
 | --- | --- | --- | --- |
 | P0 | Event board | Student | Upcoming approved events sorted by date, as poster rows (square poster on the left); past events hidden |
-| P0 | Filters | Student | Category, and "This week" |
+| P0 | Filters | Student | Category, "This week", and a "By SA" chip that shows only Student Association events |
 | P0 | Event page | Student | Full details, Add to Google Calendar; Register button opens the society's Google Forms or Microsoft Forms link, and is hidden for events with no registration |
 | P0 | Society login | Society | 6-digit code sent by email (not a link, so university email scanners can't use it up); only allowlisted society emails can log in |
 | P0 | My events | Society | Society home after login: + Add event, own events with Pending / Live / Rejected status and SA's reason; edit or cancel |
@@ -178,6 +178,7 @@ Settled with Isaac before building. Future sessions must follow these.
 16. **Q17 "For societies" link**: goes straight to the society login screen; no separate page.
 17. **Q18 Login code resends**: max 3 per 15 minutes per email, with a friendly "try again in X minutes" message.
 18. **Q19 Submission limit**: max 5 submissions per society per day, enforced as real code at stage 5.
+19. **Board filter addition (1 Dec 2026)**: Isaac asked for a "By SA" filter chip on the board so students can see Student Association events on their own. Added to the P0 Filters feature; applies the same way on the calendar view if stage 8 is built.
 
 ### Pending checklist (Isaac's tasks)
 
