@@ -4,9 +4,15 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { CATEGORY_STYLES, EVENTS, POSTER_COLOURS, type Category, type Event } from "@/lib/events";
 
-const FILTERS: { id: string; label: string; categories?: Category[] }[] = [
+const FILTERS: {
+  id: string;
+  label: string;
+  categories?: Category[];
+  society?: string;
+}[] = [
   { id: "all", label: "All" },
   { id: "week", label: "This week" },
+  { id: "sa", label: "By SA", society: "Student Association" },
   { id: "academic", label: "Academic", categories: ["Academic"] },
   { id: "sports", label: "Sports", categories: ["Sports"] },
   { id: "cultural", label: "Cultural", categories: ["Cultural"] },
@@ -62,6 +68,7 @@ export default function Board() {
       if (e.status !== "Approved" && e.status !== "Cancelled") return false;
       if (!isUpcoming(e, now)) return false;
       if (active?.categories && !active.categories.includes(e.category)) return false;
+      if (active?.society && e.society !== active.society) return false;
       if (filter === "week") {
         const d = new Date(`${e.date}T12:00:00+08:00`);
         if (d < weekStart || d >= weekEnd) return false;
