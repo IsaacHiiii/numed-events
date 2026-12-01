@@ -11,7 +11,7 @@ export type Event = {
   endTime?: string;
   venue: string;
   description: string;
-  poster?: string; // path in /public
+  poster?: string; // path in /public; undefined = no poster (caption-only submission)
   registration?: string; // form link, or undefined = no registration
   fee?: string;
   status: "Pending" | "Approved" | "Rejected" | "Cancelled";

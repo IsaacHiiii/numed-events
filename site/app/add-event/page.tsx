@@ -154,6 +154,7 @@ export default function AddEvent() {
       endTime: draft.endTime || undefined,
       venue: draft.venue,
       description: draft.description,
+      poster: fileName || undefined,
       registration: draft.hasRegistration ? draft.registration.trim() : undefined,
       fee: draft.fee || undefined,
       status: "Pending",

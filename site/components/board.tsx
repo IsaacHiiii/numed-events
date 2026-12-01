@@ -173,20 +173,22 @@ export default function Board() {
                   {events.map((e) => (
                     <li key={e.id} className="border-b border-line-light last:border-b-0">
                       <Link href={`/event/${e.id}`} className="flex gap-3 py-4">
-                        <div
-                          className="h-[92px] w-[92px] shrink-0 rounded-[10px] p-2.5 text-white"
-                          style={{ backgroundColor: POSTER_COLOURS[e.category] }}
-                        >
-                          <p className="text-[7px] font-semibold tracking-widest uppercase opacity-90">
-                            {e.society}
-                          </p>
-                          <p className="mt-1 text-[10px] leading-[1.15] font-extrabold uppercase">
-                            {e.title}
-                          </p>
-                          <p className="mt-1 text-[7px] font-semibold uppercase opacity-90">
-                            {dayLabel(e.date).rest} · {time12(e.startTime)}
-                          </p>
-                        </div>
+                        {e.poster && (
+                          <div
+                            className="h-[92px] w-[92px] shrink-0 rounded-[10px] p-2.5 text-white"
+                            style={{ backgroundColor: POSTER_COLOURS[e.category] }}
+                          >
+                            <p className="text-[7px] font-semibold tracking-widest uppercase opacity-90">
+                              {e.society}
+                            </p>
+                            <p className="mt-1 text-[10px] leading-[1.15] font-extrabold uppercase">
+                              {e.title}
+                            </p>
+                            <p className="mt-1 text-[7px] font-semibold uppercase opacity-90">
+                              {dayLabel(e.date).rest} · {time12(e.startTime)}
+                            </p>
+                          </div>
+                        )}
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-2">
                             <p className="flex min-w-0 items-center gap-1.5 text-sm text-secondary">

@@ -120,12 +120,14 @@ export default function MyEvents() {
                 }`}
               >
                 <div className="flex gap-3">
-                  <div
-                    className="flex h-[72px] w-[72px] shrink-0 flex-col justify-center rounded-[10px] p-2 text-white"
-                    style={{ backgroundColor: POSTER_COLOURS[e.category] }}
-                  >
-                    <p className="text-[8px] leading-tight font-extrabold uppercase">{e.title}</p>
-                  </div>
+                  {e.poster && (
+                    <div
+                      className="flex h-[72px] w-[72px] shrink-0 flex-col justify-center rounded-[10px] p-2 text-white"
+                      style={{ backgroundColor: POSTER_COLOURS[e.category] }}
+                    >
+                      <p className="text-[8px] leading-tight font-extrabold uppercase">{e.title}</p>
+                    </div>
+                  )}
                   <div className="min-w-0 flex-1">
                     <span
                       className={`inline-block rounded-md px-2 py-1 text-xs font-bold ${BADGE_STYLES[badge]}`}
