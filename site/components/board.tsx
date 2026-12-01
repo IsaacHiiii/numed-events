@@ -106,11 +106,11 @@ export default function Board() {
       <header className="bg-navy px-5 pt-6 pb-7 text-white">
         <div className="flex items-start justify-between">
           <p className="text-xs font-semibold tracking-[0.18em] uppercase opacity-90">
-            NUMed Student Association
+            NUMed Student&nbsp;Association
           </p>
           <Link
             href="/societies"
-            className="rounded-full border border-white/60 px-4 py-2 text-sm font-semibold"
+            className="shrink-0 whitespace-nowrap rounded-full border border-white/60 px-4 py-2 text-sm font-semibold"
           >
             For societies
           </Link>
