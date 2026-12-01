@@ -156,6 +156,41 @@ Each event stores these fields. "AI fills" means ILMU suggests the value from th
 | Rejection reason | Text | If rejected | No | Date clashes with exams |
 | Submitted by / at | Email and timestamp | System | No | Set automatically |
 
+## Decisions (session 0, 1 Dec 2026)
+
+Settled with Isaac before building. Future sessions must follow these.
+
+1. **Q1 Start now**: build stage 1 (student board, fake data) in this session, no accounts needed.
+2. **Q2 Environment**: ILMUcode checks the Mac for Node.js itself and installs anything missing.
+3. **Q3 Fake data**: code-generated placeholder posters and ~10 realistic fake events; real posters only at stage 9.
+4. **Q4 Name**: "NUMed Events" for now; one string, easy to rename.
+5. **Q5 Checklist**: the SA confirmations, 10 poster screenshots and student quotes are tracked as an unchecked checklist here; remind Isaac at stages where each blocks progress.
+6. **Q6 ILMU cost**: ILMUcode researches the JomBina free-access question in a later session before stage 7; manual form fallback keeps stages 1–6 unblocked.
+7. **Q7 Fake roles (stages 1–3)**: temporary "View as: Student / Society / Admin" toggle in the app, deleted when real login lands at stage 6.
+8. **Q8 Timezone**: the whole app pins to Asia/Kuala_Lumpur; nothing depends on the viewer's device timezone.
+9. **Q9 "This week" filter**: the calendar week (Monday–Sunday) containing today.
+10. **Q10 Past events**: an event leaves the board once its end time (or start time, if no end time) has passed.
+11. **Q11 Fake data shape**: one local file with the exact field names and types from the Event data table, so stage 5 swaps in Supabase without touching screens.
+12. **Q12 Admin edit**: admins reuse the same event edit form as societies; they just get extra Approve/Reject actions.
+13. **Q13–Q15 Cancelled events**: cancelling keeps the event on the public board with a grey "Cancelled" label (instead of time; grey dot on the calendar later). It is removed from the page only when the society requests deletion or SA deletes/edits it off. "Rescheduled" is not a status: the society just edits the date/time.
+14. **Q14 Resubmit**: editing a rejected event and resubmitting resets it to Pending and clears the rejection reason.
+15. **Q16 Privacy note** (footer): "This site stores event details and society contact emails only. No student data is collected. Questions? Contact the Student Association."
+16. **Q17 "For societies" link**: goes straight to the society login screen; no separate page.
+17. **Q18 Login code resends**: max 3 per 15 minutes per email, with a friendly "try again in X minutes" message.
+18. **Q19 Submission limit**: max 5 submissions per society per day, enforced as real code at stage 5.
+
+### Pending checklist (Isaac's tasks)
+
+- [ ] SA: list of official society emails for the allowlist (blocks stage 6)
+- [ ] SA: which 2–3 SA members are admins (blocks stage 6)
+- [ ] SA: final category list (only blocks stage 9 if changed)
+- [ ] SA: academic dates to show (blocks stage 8/P1 only)
+- [ ] SA: can they announce the launch? (stage 9)
+- [ ] SA: product name final decision (any time before launch)
+- [ ] Confirm: is ILMU poster reading covered by JomBina free access? (blocks stage 7; ILMUcode researches first)
+- [ ] Collect 10 poster screenshots for the AI test (start now; blocks stage 7)
+- [ ] Collect 3–5 student/society quotes as evidence (stage 9)
+
 ## Anti-spam, security and privacy
 
 No one outside the society allowlist can post, and nothing goes public until SA approves it.
