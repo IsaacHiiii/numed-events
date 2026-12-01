@@ -40,10 +40,10 @@
   },
   {
     "route": "/societies",
-    "firstLoadUncompressedJsBytes": 469823,
+    "firstLoadUncompressedJsBytes": 470086,
     "firstLoadChunkPaths": [
       ".next/static/chunks/3qfy96eoyh-ek.js",
-      ".next/static/chunks/1fw5xm_mhtecl.js",
+      ".next/static/chunks/12neqexrrcuen.js",
       ".next/static/chunks/310vm2bl3xxpt.js",
       ".next/static/chunks/1d-3ziz_810o8.js",
       ".next/static/chunks/39_j1bdzreq0m.js",

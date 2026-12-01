@@ -130,7 +130,7 @@ export default function SocietyLogin() {
               <span className="font-bold">{fakeCode}</span> (real email codes arrive in stage 6).
             </p>
             <button
-              onClick={login}
+              onClick={() => login()}
               className="mt-5 w-full rounded-[14px] bg-navy py-4 text-lg font-bold text-white"
             >
               Log in

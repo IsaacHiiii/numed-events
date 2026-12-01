@@ -1,0 +1,10 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/add-event/page": "/add-event",
+  "/event/[id]/page": "/event/[id]",
+  "/favicon.ico/route": "/favicon.ico",
+  "/my-events/page": "/my-events",
+  "/page": "/",
+  "/societies/page": "/societies"
+}
