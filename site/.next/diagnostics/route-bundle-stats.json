@@ -27,10 +27,10 @@
   },
   {
     "route": "/add-event",
-    "firstLoadUncompressedJsBytes": 474605,
+    "firstLoadUncompressedJsBytes": 473989,
     "firstLoadChunkPaths": [
       ".next/static/chunks/3qfy96eoyh-ek.js",
-      ".next/static/chunks/1co42jw_h6knv.js",
+      ".next/static/chunks/0i6vr7agh7zeu.js",
       ".next/static/chunks/310vm2bl3xxpt.js",
       ".next/static/chunks/1d-3ziz_810o8.js",
       ".next/static/chunks/39_j1bdzreq0m.js",

@@ -64,7 +64,6 @@ export default function AddEvent() {
   const [session, setSessionState] = useState<Session | null>(null);
   const [ready, setReady] = useState(false);
   const [phase, setPhase] = useState<"start" | "reading" | "form">("start");
-  const [tab, setTab] = useState<"poster" | "caption">("poster");
   const [draft, setDraft] = useState<Draft>(EMPTY);
   const [fromPoster, setFromPoster] = useState(false);
   const [stepDone, setStepDone] = useState(0);
@@ -72,7 +71,6 @@ export default function AddEvent() {
   const [editId, setEditId] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const [fileName, setFileName] = useState("");
-  const [caption, setCaption] = useState("");
 
   useEffect(() => {
     const s = getSession();
@@ -106,12 +104,8 @@ export default function AddEvent() {
   }, [router]);
 
   function startReading() {
-    if (tab === "poster" && !fileName) {
-      setError("Choose a poster photo first, or paste your caption instead.");
-      return;
-    }
-    if (tab === "caption" && !caption.trim()) {
-      setError("Paste your Instagram caption or event text first.");
+    if (!fileName) {
+      setError("Choose a poster photo first.");
       return;
     }
     setError("");
@@ -154,7 +148,7 @@ export default function AddEvent() {
       endTime: draft.endTime || undefined,
       venue: draft.venue,
       description: draft.description,
-      poster: fileName || undefined,
+      poster: fileName,
       registration: draft.hasRegistration ? draft.registration.trim() : undefined,
       fee: draft.fee || undefined,
       status: "Pending",
@@ -196,19 +190,14 @@ export default function AddEvent() {
 
           {/* Tabs */}
           <div className="mt-5 flex rounded-[14px] bg-page p-1">
-            {(["poster", "caption"] as const).map((t) => (
-              <button
-                key={t}
-                onClick={() => setTab(t)}
-                className={`flex-1 rounded-[10px] py-3 font-bold ${tab === t ? "bg-white text-ink shadow-sm" : "text-secondary"}`}
-              >
-                {t === "poster" ? "Upload poster" : "Paste caption"}
-              </button>
-            ))}
+            <button
+              className="flex-1 rounded-[10px] bg-white py-3 font-bold text-ink shadow-sm"
+            >
+              Upload poster
+            </button>
           </div>
 
-          {tab === "poster" ? (
-            <div className="mt-5 rounded-[14px] border-2 border-dashed border-line px-4 py-10 text-center">
+          <div className="mt-5 rounded-[14px] border-2 border-dashed border-line px-4 py-10 text-center">
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-[14px] bg-page text-navy">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                   <rect x="3" y="4" width="18" height="16" rx="2" />
@@ -252,18 +241,7 @@ export default function AddEvent() {
                 </button>
               </div>
               {fileName && <p className="mt-4 font-semibold text-ink">{fileName}</p>}
-            </div>
-          ) : (
-            <div className="mt-5">
-              <textarea
-                value={caption}
-                onChange={(e) => setCaption(e.target.value)}
-                rows={7}
-                placeholder="Paste your Instagram caption or event text here…"
-                className="w-full rounded-[12px] border border-line px-4 py-3 text-[15px] outline-none focus:border-navy"
-              />
-            </div>
-          )}
+          </div>
 
           {error && (
             <p className="mt-4 rounded-[12px] bg-[#FDECEC] px-4 py-3 text-[15px] text-[#B42318]">
@@ -300,7 +278,7 @@ export default function AddEvent() {
           <div className="mx-auto w-56">
             <div
               className="flex aspect-[3/4] flex-col justify-between rounded-[10px] p-3 text-white"
-              style={{ backgroundColor: POSTER_COLOURS[tab === "caption" ? "Other" : "Career"] }}
+              style={{ backgroundColor: POSTER_COLOURS["Career"] }}
             >
               <p className="text-[8px] font-semibold tracking-widest uppercase opacity-90">
                 {session.society}

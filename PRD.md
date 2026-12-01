@@ -65,7 +65,7 @@ P0 must ship by 8 Dec; P1 only if P0 is done and working; P2 is after the hackat
 | P0 | Society login | Society | 6-digit code sent by email (not a link, so university email scanners can't use it up); only allowlisted society emails can log in |
 | P0 | My events | Society | Society home after login: + Add event, own events with Pending / Live / Rejected status and SA's reason; edit or cancel |
 | P0 | Submit event form | Society | All fields in Event data; saved as Pending |
-| P0 | Poster-to-event AI | Society | Upload poster or paste caption; ILMU fills the form; society checks and edits before submitting |
+| P0 | Poster-to-event AI | Society | Upload poster; ILMU fills the form; society checks and edits before submitting |
 | P0 | Approval dashboard | Admin | List of pending events; approve, edit or reject with a reason |
 | P0 | Mobile-friendly design | All | Most students will open it on their phone |
 | P1 | Calendar view | Student | List / Calendar tabs on the board; month grid with category-coloured dots; tap a day to list its events; same filters as the list; use a ready-made calendar library |
@@ -81,7 +81,7 @@ P0 must ship by 8 Dec; P1 only if P0 is done and working; P2 is after the hackat
 
 A society's poster becomes a live event in under a minute of their time, with SA as the only gate.
 
-1. Society uploads its poster (or pastes its caption).
+1. Society uploads its poster.
 2. AI reads it and fills the form.
 3. Society checks every field and submits. The event is saved as Pending.
 4. SA reviews it:
@@ -128,7 +128,7 @@ The final look is option F: a clean navy-and-white style with Luma-style poster 
 | F2 | Calendar | Month grid with category-coloured dots; selected day filled navy, today ringed; that day's events listed below in the poster-row style |
 | G1 | Society login | Email step, then 6 code boxes; "Check your Junk folder" + "Send a new code" |
 | G2, G3 | My events | Big "+ Add event" button; events with Pending / Live / Rejected badges and SA's reason; floating "+ Add event" on the board while logged in |
-| F3a, F3b, F3 | Add event | Upload poster or paste caption tabs → "Reading your poster…" checklist → filled form with "Filled in from your poster" banner and registration choice |
+| F3a, F3b, F3 | Add event | Upload poster → "Reading your poster…" checklist → filled form with "Filled in from your poster" banner and registration choice |
 | F4 | SA approval | Pending / Approved / Rejected tabs; poster, details, Approve / Edit / Reject; reject opens a reason box |
 
 **Posters:** crop to a square in lists and the calendar (cover, centred); show the full poster on the event page. Accept any shape; shrink large files on upload.
@@ -179,6 +179,7 @@ Settled with Isaac before building. Future sessions must follow these.
 17. **Q18 Login code resends**: max 3 per 15 minutes per email, with a friendly "try again in X minutes" message.
 18. **Q19 Submission limit**: max 5 submissions per society per day, enforced as real code at stage 5.
 19. **Board filter addition (1 Dec 2026)**: Isaac asked for a "By SA" filter chip on the board so students can see Student Association events on their own. Added to the P0 Filters feature; applies the same way on the calendar view if stage 8 is built.
+20. **Poster required, no caption option (1 Dec 2026)**: Isaac decided every event must have a poster, so the "Paste caption" option is removed from the add-event flow. The PRD's flow becomes: upload poster → AI reads it → check and submit. Poster stays a stored field; events without one can't be submitted.
 
 ### Pending checklist (Isaac's tasks)
 
@@ -256,7 +257,7 @@ Build in 9 stages, one ILMUcode session each, and only start the next stage when
 | 4. Put it online | Push code to GitHub, deploy on Vercel | — | GitHub, Vercel | A public link opens on your phone |
 | 5. Real database | Supabase events table + poster storage; submit saves as Pending; board shows approved events only; Row Level Security | F, F3, F4 | Supabase | A submitted event stays hidden until approved, then appears on the live site |
 | 6. Society and SA login | Email 6-digit code, society allowlist, SA admin accounts | G1, G2, F4 | Resend or Brevo; society email list and admin emails from SA | A society email logs in; an unlisted email is refused; only SA can approve |
-| 7. Poster-reading AI | Upload poster or paste caption; ILMU vision fills the form | F3a, F3b, F3 | ILMU API key | At least 8 of your 10 test screenshots fill title, date, time and venue correctly (see AI test log) |
+| 7. Poster-reading AI | Upload poster; ILMU vision fills the form | F3a, F3b, F3 | ILMU API key | At least 8 of your 10 test screenshots fill title, date, time and venue correctly (see AI test log) |
 | 8. Calendar view (optional) | List / Calendar toggle, month grid with dots, tap a day | F2 | None | Every approved event shows on the right day |
 | 9. Go live and prove it | Add 10–15 real events, SA shares the link, collect visits, quotes and screenshots | — | None | Real students and societies used it; evidence saved |
 
