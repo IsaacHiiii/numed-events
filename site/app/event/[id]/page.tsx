@@ -66,22 +66,20 @@ export default async function EventPage({ params }: PageProps<"/event/[id]">) {
           </p>
         )}
 
-        {/* Full poster, only when the society uploaded one */}
-        {ev.poster && (
-          <div
-            className="flex aspect-[3/4] w-full flex-col justify-between rounded-[14px] p-6 text-white"
-            style={{ backgroundColor: POSTER_COLOURS[ev.category] }}
-          >
-            <p className="text-xs font-semibold tracking-[0.2em] uppercase opacity-90">
-              {ev.society} presents
-            </p>
-            <p className="text-4xl leading-tight font-extrabold uppercase">{ev.title}</p>
-            <p className="text-sm font-bold uppercase opacity-95">
-              {date.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "Asia/Kuala_Lumpur" })} ·{" "}
-              {time12(ev.startTime)} · {ev.venue}
-            </p>
-          </div>
-        )}
+        {/* Full poster */}
+        <div
+          className="flex aspect-[3/4] w-full flex-col justify-between rounded-[14px] p-6 text-white"
+          style={{ backgroundColor: POSTER_COLOURS[ev.category] }}
+        >
+          <p className="text-xs font-semibold tracking-[0.2em] uppercase opacity-90">
+            {ev.society} presents
+          </p>
+          <p className="text-4xl leading-tight font-extrabold uppercase">{ev.title}</p>
+          <p className="text-sm font-bold uppercase opacity-95">
+            {date.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "Asia/Kuala_Lumpur" })} ·{" "}
+            {time12(ev.startTime)} · {ev.venue}
+          </p>
+        </div>
 
         <span
           className="mt-4 inline-block rounded-lg px-3 py-1.5 text-sm font-semibold"
