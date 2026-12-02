@@ -32,6 +32,11 @@ function startOfWeek(now: Date): Date {
   return d;
 }
 
+// "Moved from" note expires 3 days after the resubmission (Decision 21).
+function isRecentReschedule(e: Event): boolean {
+  return Date.now() - new Date(e.submittedAt).getTime() < 3 * 24 * 60 * 60 * 1000;
+}
+
 function isUpcoming(e: Event, now: Date): boolean {
   const end = e.endTime ?? e.startTime;
   const eventEnd = new Date(`${e.date}T${end}:00+08:00`);
@@ -246,7 +251,7 @@ export default function Board() {
                               </svg>
                               {e.venue}
                             </p>
-                            {e.rescheduledFrom && (
+                            {e.rescheduledFrom && isRecentReschedule(e) && (
                               <p className="mt-1 text-sm font-semibold text-[#8A4B00]">
                                 Moved from {dayLabel(e.rescheduledFrom).rest}
                               </p>
