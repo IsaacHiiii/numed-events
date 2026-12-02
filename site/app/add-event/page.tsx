@@ -3,6 +3,7 @@
 // Stage 2: the "AI reading" is faked with a short delay and prefilled sample values.
 // Stage 7 swaps in the real ILMU API call; the screens stay the same.
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { CATEGORY_STYLES, POSTER_COLOURS, type Category, type Event } from "@/lib/events";
@@ -63,7 +64,7 @@ export default function AddEvent() {
   const router = useRouter();
   const [session, setSessionState] = useState<Session | null>(null);
   const [ready, setReady] = useState(false);
-  const [phase, setPhase] = useState<"start" | "reading" | "form">("start");
+  const [phase, setPhase] = useState<"start" | "reading" | "form" | "done">("start");
   const [draft, setDraft] = useState<Draft>(EMPTY);
   const [fromPoster, setFromPoster] = useState(false);
   const [stepDone, setStepDone] = useState(0);
@@ -168,7 +169,7 @@ export default function AddEvent() {
       submittedAt: new Date().toISOString(),
     };
     upsertEvent(event);
-    router.push("/my-events");
+    setPhase("done");
   }
 
   if (!ready || !session) return null;
@@ -329,6 +330,30 @@ export default function AddEvent() {
           <p className="mt-5 text-center text-[15px] text-secondary">
             Usually takes a few seconds. You'll check everything on the next screen.
           </p>
+        </div>
+      )}
+
+      {phase === "done" && (
+        <div className="px-5 py-16 text-center">
+          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#E1F3E8] text-[#1F6B40]">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M4 12.5l5 5L20 6.5" />
+            </svg>
+          </div>
+          <h1 className="mt-6 text-3xl font-extrabold">Event submitted!</h1>
+          <p className="mt-3 text-lg text-secondary">
+            Your event is now <span className="font-bold text-ink">waiting for SA approval</span>.
+            You'll see its status in My events, and SA's reason there if anything needs fixing.
+          </p>
+          <Link
+            href="/my-events"
+            className="mt-8 inline-block w-full rounded-[14px] bg-navy py-4 text-lg font-bold text-white"
+          >
+            Go to My events
+          </Link>
+          <Link href="/" className="mt-3 inline-block font-semibold text-navy underline">
+            Back to the board
+          </Link>
         </div>
       )}
 
