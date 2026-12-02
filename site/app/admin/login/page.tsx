@@ -43,6 +43,12 @@ export default function AdminLogin() {
     if (next.every((d) => d !== "")) login(next.join(""));
   }
 
+  function onCodeKeyDown(i: number, key: string) {
+    if (key === "Backspace" && !code[i] && i > 0) {
+      document.getElementById(`admin-code-${i - 1}`)?.focus();
+    }
+  }
+
   return (
     <div className="mx-auto min-h-screen w-full max-w-[720px] bg-white">
       <div className="border-b border-line px-4 py-4">
@@ -109,6 +115,7 @@ export default function AdminLogin() {
                   autoFocus={i === 0}
                   value={digit}
                   onChange={(e) => onCodeChange(i, e.target.value)}
+                  onKeyDown={(e) => onCodeKeyDown(i, e.key)}
                   className="h-14 w-full rounded-[12px] border border-line text-center text-2xl font-bold outline-none focus:border-navy"
                 />
               ))}

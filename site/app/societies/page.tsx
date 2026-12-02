@@ -40,11 +40,14 @@ export default function SocietyLogin() {
     const next = [...code];
     next[i] = digit;
     setCode(next);
-    if (digit && i < 5) {
-      const box = document.getElementById(`code-${i + 1}`);
-      box?.focus();
-    }
+    if (digit && i < 5) document.getElementById(`code-${i + 1}`)?.focus();
     if (next.every((d) => d !== "")) login(next.join(""));
+  }
+
+  function onCodeKeyDown(i: number, key: string) {
+    if (key === "Backspace" && !code[i] && i > 0) {
+      document.getElementById(`code-${i - 1}`)?.focus();
+    }
   }
 
   return (
@@ -115,6 +118,7 @@ export default function SocietyLogin() {
                   autoFocus={i === 0}
                   value={digit}
                   onChange={(e) => onCodeChange(i, e.target.value)}
+                  onKeyDown={(e) => onCodeKeyDown(i, e.key)}
                   className="h-14 w-full rounded-[12px] border border-line text-center text-2xl font-bold outline-none focus:border-navy"
                 />
               ))}
