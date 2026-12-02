@@ -195,7 +195,7 @@ export default function AddEvent() {
         <button
           onClick={() => {
             if (dirty && !confirm("You have unsaved changes. Leave without saving?")) return;
-            router.back();
+            router.push(editId ? "/my-events" : "/");
           }}
           aria-label="Back"
           className="text-ink"
