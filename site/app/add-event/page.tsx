@@ -132,6 +132,17 @@ export default function AddEvent() {
       setError("Please fill in the title, date, start time, venue and description.");
       return;
     }
+    // Sanity-check the date: browser date inputs allow typing absurd years like 12026.
+    const parsed = new Date(`${draft.date}T12:00:00+08:00`);
+    const year = Number(draft.date.slice(0, 4));
+    if (Number.isNaN(parsed.getTime()) || year < 2026 || year > 2030) {
+      setError("That date doesn't look right. Please check the year (2026–2030).");
+      return;
+    }
+    if (draft.endTime && draft.endTime <= draft.startTime) {
+      setError("The end time must be after the start time.");
+      return;
+    }
     if (draft.hasRegistration && !draft.registration.trim()) {
       setError("Add the form link, or choose 'No, just turn up'.");
       return;
