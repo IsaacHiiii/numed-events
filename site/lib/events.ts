@@ -16,6 +16,8 @@ export type Event = {
   fee?: string;
   status: "Pending" | "Approved" | "Rejected" | "Cancelled";
   rejectionReason?: string;
+  // Set when an approved event's date is changed; shown as "Moved from <date>".
+  rescheduledFrom?: string;
   submittedBy: string;
   submittedAt: string;
 };

@@ -65,6 +65,18 @@ export default async function EventPage({ params }: PageProps<"/event/[id]">) {
             This event has been cancelled.
           </p>
         )}
+        {ev.rescheduledFrom && ev.status !== "Cancelled" && (
+          <p className="mb-4 rounded-[12px] bg-[#FCEFD9] px-4 py-3 text-sm font-semibold text-[#8A4B00]">
+            This event was moved from{" "}
+            {new Date(`${ev.rescheduledFrom}T12:00:00+08:00`).toLocaleDateString("en-GB", {
+              weekday: "long",
+              day: "numeric",
+              month: "long",
+              timeZone: "Asia/Kuala_Lumpur",
+            })}
+            .
+          </p>
+        )}
 
         {/* Full poster */}
         <div

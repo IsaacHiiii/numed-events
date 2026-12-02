@@ -173,6 +173,11 @@ export default function AddEvent() {
       fee: draft.fee || undefined,
       status: "Pending",
       rejectionReason: undefined,
+      // Date change on an approved event: remember the old date to show "Moved from".
+      rescheduledFrom:
+        existing && existing.status === "Approved" && existing.date !== draft.date
+          ? existing.date
+          : undefined,
       submittedBy: session.email,
       submittedAt: new Date().toISOString(),
     };

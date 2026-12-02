@@ -180,6 +180,7 @@ Settled with Isaac before building. Future sessions must follow these.
 18. **Q19 Submission limit**: max 5 submissions per society per day, enforced as real code at stage 5.
 19. **Board filter addition (1 Dec 2026)**: Isaac asked for a "By SA" filter chip on the board so students can see Student Association events on their own. Added to the P0 Filters feature; applies the same way on the calendar view if stage 8 is built.
 20. **Poster required, no caption option (1 Dec 2026)**: Isaac decided every event must have a poster, so the "Paste caption" option is removed from the add-event flow. The PRD's flow becomes: upload poster → AI reads it → check and submit. Poster stays a stored field; events without one can't be submitted.
+21. **Rescheduled note (3 Dec 2026)**: when a society edits an approved event and changes its date, the event stores the old date and shows a "Moved from <date>" note (orange) on the board row and event page, so students who saw the original date aren't confused. Editing still returns the event to Pending for SA re-approval. Also: pending events are deleted outright (button says "Delete event"); approved events can be cancelled (stay on the board with the Cancelled label).
 
 ### Pending checklist (Isaac's tasks)
 

@@ -239,13 +239,18 @@ export default function Board() {
                                 </svg>
                                 {time12(e.startTime)}
                               </p>
-                              <p className="mt-1 flex items-center gap-1.5 text-sm text-secondary">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0">
-                                  <path d="M12 21s-7-5.1-7-11a7 7 0 1 1 14 0c0 5.9-7 11-7 11Z" />
-                                  <circle cx="12" cy="10" r="2.5" />
-                                </svg>
-                                {e.venue}
+                            <p className="mt-1 flex items-center gap-1.5 text-sm text-secondary">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0">
+                                <path d="M12 21s-7-5.1-7-11a7 7 0 1 1 14 0c0 5.9-7 11-7 11Z" />
+                                <circle cx="12" cy="10" r="2.5" />
+                              </svg>
+                              {e.venue}
+                            </p>
+                            {e.rescheduledFrom && (
+                              <p className="mt-1 text-sm font-semibold text-[#8A4B00]">
+                                Moved from {dayLabel(e.rescheduledFrom).rest}
                               </p>
+                            )}
                             </>
                           )}
                         </div>
