@@ -119,7 +119,7 @@ export default function Board() {
               href="/my-events"
               className="shrink-0 whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-bold text-navy"
             >
-              {boardSession.society}
+              My events
             </Link>
           ) : (
             <Link
