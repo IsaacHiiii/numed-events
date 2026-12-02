@@ -30,3 +30,10 @@ export function upsertEvent(event: Event) {
   else events.push(event);
   saveAllEvents(events);
 }
+
+// Delete a demo event; falls back to filtering it out of the static seed list.
+export function deleteEvent(id: string) {
+  const events = getAllEvents();
+  const kept = events.filter((e) => e.id !== id);
+  saveAllEvents(kept);
+}

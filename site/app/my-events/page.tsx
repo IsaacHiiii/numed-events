@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { CATEGORY_STYLES, POSTER_COLOURS } from "@/lib/events";
+import { CATEGORY_STYLES, POSTER_COLOURS, type Event } from "@/lib/events";
 import { getSession, setSession, type Session } from "@/lib/session";
-import { getAllEvents, upsertEvent } from "@/lib/store";
+import { deleteEvent, getAllEvents, upsertEvent } from "@/lib/store";
 
 const BADGE_STYLES: Record<string, string> = {
   Rejected: "text-[#B42318] bg-[#FDECEC]",
@@ -52,10 +52,16 @@ export default function MyEvents() {
       .sort((a, b) => `${a.date}T${a.startTime}`.localeCompare(`${b.date}T${b.startTime}`));
   }, [events, session]);
 
-  function cancelEvent(id: string) {
-    const ev = mine.find((e) => e.id === id);
-    if (!ev || !confirm(`Cancel "${ev.title}"? Students will see it as Cancelled on the board.`)) return;
-    upsertEvent({ ...ev, status: "Cancelled" });
+  // Pending events were never public, so "cancelling" one just deletes it.
+  // Approved events get a Cancelled status instead (Decision Q13/Q15).
+  function cancelEvent(ev: Event) {
+    if (ev.status === "Pending") {
+      if (!confirm(`Delete "${ev.title}"? It hasn't been announced yet, so it will be removed completely.`)) return;
+      deleteEvent(ev.id);
+    } else {
+      if (!confirm(`Cancel "${ev.title}"? Students will see it as Cancelled on the board.`)) return;
+      upsertEvent({ ...ev, status: "Cancelled" });
+    }
     setEvents(getAllEvents());
   }
 
@@ -162,19 +168,27 @@ export default function MyEvents() {
                         Edit
                       </Link>
                       {e.status === "Approved" && (
-                        <Link
-                          href={`/event/${e.id}`}
-                          className="flex-1 rounded-[12px] border border-line py-3 text-center font-bold text-ink"
-                        >
-                          View on board
-                        </Link>
+                        <>
+                          <Link
+                            href={`/event/${e.id}`}
+                            className="rounded-[12px] border border-line px-4 py-3 text-center font-bold text-ink"
+                          >
+                            View on board
+                          </Link>
+                          <button
+                            onClick={() => cancelEvent(e)}
+                            className="rounded-[12px] border border-[#F4C7C3] px-4 py-3 text-center font-bold text-[#B42318]"
+                          >
+                            Cancel event
+                          </button>
+                        </>
                       )}
                       {e.status === "Pending" && (
                         <button
-                          onClick={() => cancelEvent(e.id)}
+                          onClick={() => cancelEvent(e)}
                           className="flex-1 rounded-[12px] border border-[#F4C7C3] py-3 text-center font-bold text-[#B42318]"
                         >
-                          Cancel event
+                          Delete event
                         </button>
                       )}
                     </>
