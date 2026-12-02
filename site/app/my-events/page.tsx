@@ -2,10 +2,14 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
-import { CATEGORY_STYLES, POSTER_COLOURS, type Event } from "@/lib/events";
+import { useEffect, useState } from "react";
+import { POSTER_COLOURS, type Event } from "@/lib/events";
 import { getSession, setSession, type Session } from "@/lib/session";
-import { deleteEvent, getAllEvents, upsertEvent } from "@/lib/store";
+import {
+  deleteEventAction,
+  loadMyEventsAction,
+  submitEventAction,
+} from "@/app/actions";
 
 const BADGE_STYLES: Record<string, string> = {
   Rejected: "text-[#B42318] bg-[#FDECEC]",
@@ -32,7 +36,8 @@ export default function MyEvents() {
   const router = useRouter();
   const [session, setSessionState] = useState<Session | null>(null);
   const [ready, setReady] = useState(false);
-  const [events, setEvents] = useState<ReturnType<typeof getAllEvents>>([]);
+  const [events, setEvents] = useState<Event[]>([]);
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     const s = getSession();
@@ -41,31 +46,32 @@ export default function MyEvents() {
       return;
     }
     setSessionState(s);
-    setEvents(getAllEvents().filter((e) => e.submittedBy === s.email || e.society === s.society));
-    setReady(true);
+    loadMyEventsAction(s.society).then(setEvents).finally(() => setReady(true));
   }, [router]);
-
-  const mine = useMemo(() => {
-    if (!session) return [];
-    return events
-      .filter((e) => e.society === session.society)
-      .sort((a, b) => `${a.date}T${a.startTime}`.localeCompare(`${b.date}T${b.startTime}`));
-  }, [events, session]);
 
   // Pending events were never public, so "cancelling" one just deletes it.
   // Approved events get a Cancelled status instead (Decision Q13/Q15).
-  function cancelEvent(ev: Event) {
-    if (ev.status === "Pending") {
-      if (!confirm(`Delete "${ev.title}"? It hasn't been announced yet, so it will be removed completely.`)) return;
-      deleteEvent(ev.id);
-    } else {
-      if (!confirm(`Cancel "${ev.title}"? Students will see it as Cancelled on the board.`)) return;
-      upsertEvent({ ...ev, status: "Cancelled" });
+  async function cancelEvent(ev: Event) {
+    const message =
+      ev.status === "Pending"
+        ? `Delete "${ev.title}"? It hasn't been announced yet, so it will be removed completely.`
+        : `Cancel "${ev.title}"? Students will see it as Cancelled on the board.`;
+    if (!confirm(message)) return;
+    setBusy(true);
+    try {
+      if (ev.status === "Pending") await deleteEventAction(ev.id);
+      else await submitEventAction({ ...ev, status: "Cancelled" });
+      setEvents(await loadMyEventsAction(session!.society));
+    } finally {
+      setBusy(false);
     }
-    setEvents(getAllEvents());
   }
 
   if (!ready || !session) return null;
+
+  const mine = events
+    .filter((e) => e.society === session.society)
+    .sort((a, b) => `${a.date}T${a.startTime}`.localeCompare(`${b.date}T${b.startTime}`));
 
   return (
     <div className="mx-auto min-h-screen w-full max-w-[720px]">
@@ -176,6 +182,7 @@ export default function MyEvents() {
                             View on board
                           </Link>
                           <button
+                            disabled={busy}
                             onClick={() => cancelEvent(e)}
                             className="rounded-[12px] border border-[#F4C7C3] px-4 py-3 text-center font-bold text-[#B42318]"
                           >
@@ -185,6 +192,7 @@ export default function MyEvents() {
                       )}
                       {e.status === "Pending" && (
                         <button
+                          disabled={busy}
                           onClick={() => cancelEvent(e)}
                           className="flex-1 rounded-[12px] border border-[#F4C7C3] py-3 text-center font-bold text-[#B42318]"
                         >

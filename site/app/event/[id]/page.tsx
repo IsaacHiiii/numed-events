@@ -1,6 +1,8 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CATEGORY_STYLES, EVENTS, POSTER_COLOURS } from "@/lib/events";
+import { CATEGORY_STYLES, POSTER_COLOURS } from "@/lib/events";
+import { fetchEvent } from "@/lib/db";
+
+export const dynamic = "force-dynamic";
 
 function time12(t: string): string {
   const [h, m] = t.split(":").map(Number);
@@ -10,10 +12,9 @@ function time12(t: string): string {
 }
 
 // Google Calendar link built from the event, pinned to Malaysia time (UTC+8).
-function googleCalendarUrl(ev: (typeof EVENTS)[number]): string {
+function googleCalendarUrl(ev: { date: string; startTime: string; endTime?: string; title: string; society: string; fee?: string; venue: string }): string {
   const start = ev.date.replace(/-/g, "") + "T" + ev.startTime.replace(":", "") + "00";
-  const endDay = ev.endTime ? ev.date : ev.date;
-  const end = endDay.replace(/-/g, "") + "T" + (ev.endTime ?? ev.startTime).replace(":", "") + "00";
+  const end = ev.date.replace(/-/g, "") + "T" + (ev.endTime ?? ev.startTime).replace(":", "") + "00";
   const details = `${ev.society}${ev.fee ? ` · ${ev.fee}` : ""}`;
   const params = new URLSearchParams({
     action: "TEMPLATE",
@@ -33,7 +34,8 @@ function initials(society: string): string {
 
 export default async function EventPage({ params }: PageProps<"/event/[id]">) {
   const { id } = await params;
-  const ev = EVENTS.find((e) => e.id === id);
+  const ev = await fetchEvent(id);
+  // fetchEvent only returns approved/cancelled events: pending stays invisible.
   if (!ev || (ev.status !== "Approved" && ev.status !== "Cancelled")) notFound();
 
   const date = new Date(`${ev.date}T12:00:00+08:00`);
@@ -45,16 +47,20 @@ export default async function EventPage({ params }: PageProps<"/event/[id]">) {
     timeZone: "Asia/Kuala_Lumpur",
   });
   const cat = CATEGORY_STYLES[ev.category];
+  const rescheduledRecently =
+    ev.rescheduledFrom &&
+    ev.status !== "Cancelled" &&
+    Date.now() - new Date(ev.submittedAt).getTime() < 3 * 24 * 60 * 60 * 1000;
 
   return (
     <div className="mx-auto flex min-h-screen w-full max-w-[720px] flex-col bg-white">
       {/* Top bar */}
       <div className="flex items-center justify-between border-b border-line px-4 py-3.5">
-        <Link href="/" className="p-1 text-ink" aria-label="Back">
+        <a href="/" className="p-1 text-ink" aria-label="Back">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
             <path d="M15 5l-7 7 7 7" />
           </svg>
-        </Link>
+        </a>
         <span className="font-bold">Event</span>
         <span className="w-6" />
       </div>
@@ -65,9 +71,7 @@ export default async function EventPage({ params }: PageProps<"/event/[id]">) {
             This event has been cancelled.
           </p>
         )}
-        {ev.rescheduledFrom && ev.status !== "Cancelled" &&
-          // "Moved from" note expires 3 days after the resubmission (Decision 21).
-          Date.now() - new Date(ev.submittedAt).getTime() < 3 * 24 * 60 * 60 * 1000 && (
+        {rescheduledRecently && (
           <p className="mb-4 rounded-[12px] bg-[#FCEFD9] px-4 py-3 text-sm font-semibold text-[#8A4B00]">
             This event was moved from{" "}
             {new Date(`${ev.rescheduledFrom}T12:00:00+08:00`).toLocaleDateString("en-GB", {

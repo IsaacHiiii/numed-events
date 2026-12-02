@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { CATEGORY_STYLES, POSTER_COLOURS, type Category, type Event } from "@/lib/events";
 import { getSession, type Session } from "@/lib/session";
-import { getAllEvents, upsertEvent } from "@/lib/store";
+import { loadEventForEditAction, submitEventAction } from "@/app/actions";
 
 const CATEGORIES: Category[] = ["Academic", "Sports", "Cultural", "Career", "Welfare", "Other"];
 
@@ -83,33 +83,35 @@ export default function AddEvent() {
 
   useEffect(() => {
     const s = getSession();
-    if (!s) {
-      router.replace("/societies");
-      return;
-    }
-    setSessionState(s);
-    // Editing an existing event? Load it.
-    const editParam = new URLSearchParams(window.location.search).get("edit");
-    if (editParam) {
-      const ev = getAllEvents().find((e) => e.id === editParam);
-      if (ev) {
-        setEditId(ev.id);
-        setDraft({
-          title: ev.title,
-          category: ev.category,
-          date: ev.date,
-          startTime: ev.startTime,
-          endTime: ev.endTime ?? "",
-          venue: ev.venue,
-          description: ev.description,
-          hasRegistration: !!ev.registration,
-          registration: ev.registration ?? "",
-          fee: ev.fee ?? "Free",
-        });
-        setPhase("form");
+    (async () => {
+      if (!s) {
+        router.replace("/societies");
+        return;
       }
-    }
-    setReady(true);
+      setSessionState(s);
+      // Editing an existing event? Load it from the database.
+      const editParam = new URLSearchParams(window.location.search).get("edit");
+      if (editParam) {
+        const ev = await loadEventForEditAction(editParam);
+        if (ev) {
+          setEditId(ev.id);
+          setDraft({
+            title: ev.title,
+            category: ev.category,
+            date: ev.date,
+            startTime: ev.startTime,
+            endTime: ev.endTime ?? "",
+            venue: ev.venue,
+            description: ev.description,
+            hasRegistration: !!ev.registration,
+            registration: ev.registration ?? "",
+            fee: ev.fee ?? "Free",
+          });
+          setPhase("form");
+        }
+      }
+      setReady(true);
+    })();
   }, [router]);
 
   function startReading() {
@@ -135,7 +137,7 @@ export default function AddEvent() {
     setPhase("form");
   }
 
-  function submit() {
+  async function submit() {
     if (!session) return;
     if (!draft.title || !draft.date || !draft.startTime || !draft.venue || !draft.description) {
       setError("Please fill in the title, date, start time, venue and description.");
@@ -157,7 +159,7 @@ export default function AddEvent() {
       return;
     }
     // Resubmitting a rejected event clears the reason and returns to Pending (Decision Q14).
-    const existing = editId ? getAllEvents().find((e) => e.id === editId) : null;
+    const existing = editId ? await loadEventForEditAction(editId) : null;
     const event: Event = {
       id: editId ?? `${Date.now()}`,
       title: draft.title,
@@ -181,7 +183,7 @@ export default function AddEvent() {
       submittedBy: session.email,
       submittedAt: new Date().toISOString(),
     };
-    upsertEvent(event);
+    await submitEventAction(event);
     setEdited(!!editId);
     setDirty(false);
     setPhase("done");

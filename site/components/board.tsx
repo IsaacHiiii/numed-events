@@ -1,11 +1,11 @@
 "use client";
 
+// Board UI shell: receives events from the server component (Supabase) and
+// handles the client-side filtering. Data shape matches lib/events (Decision Q11).
+
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
-import { CATEGORY_STYLES, EVENTS, POSTER_COLOURS, type Category, type Event } from "@/lib/events";
-import { getAllEvents } from "@/lib/store";
-import { getSession, type Session } from "@/lib/session";
-import { FloatingAddEvent } from "@/components/floating-add";
+import { useMemo, useState } from "react";
+import { CATEGORY_STYLES, POSTER_COLOURS, type Category, type Event } from "@/lib/events";
 
 const FILTERS: {
   id: string;
@@ -30,11 +30,6 @@ function startOfWeek(now: Date): Date {
   d.setDate(d.getDate() - day);
   d.setHours(0, 0, 0, 0);
   return d;
-}
-
-// "Moved from" note expires 3 days after the resubmission (Decision 21).
-function isRecentReschedule(e: Event): boolean {
-  return Date.now() - new Date(e.submittedAt).getTime() < 3 * 24 * 60 * 60 * 1000;
 }
 
 function isUpcoming(e: Event, now: Date): boolean {
@@ -62,24 +57,13 @@ function initials(society: string): string {
   return (words[0]?.[0] ?? "") + (words[1]?.[0] ?? "");
 }
 
-export default function Board() {
-  const [filter, setFilter] = useState("all");
-  const [liveEvents, setLiveEvents] = useState<Event[]>(EVENTS);
-  const [boardSession, setBoardSession] = useState<Session | null>(null);
+// "Moved from" note expires 3 days after the resubmission (Decision 21).
+function isRecentReschedule(e: Event): boolean {
+  return Date.now() - new Date(e.submittedAt).getTime() < 3 * 24 * 60 * 60 * 1000;
+}
 
-  // Pick up events submitted/edited in the demo store (stage 2), and the login session.
-  useEffect(() => {
-    const stored = getAllEvents();
-    if (stored.length) {
-      const byId = new Map(EVENTS.map((e) => [e.id, e]));
-      for (const e of stored) byId.set(e.id, e);
-      setLiveEvents([...byId.values()]);
-    }
-    setBoardSession(getSession());
-    const onFocus = () => setBoardSession(getSession());
-    window.addEventListener("focus", onFocus);
-    return () => window.removeEventListener("focus", onFocus);
-  }, []);
+export default function Board({ events }: { events: Event[] }) {
+  const [filter, setFilter] = useState("all");
 
   const shown = useMemo(() => {
     const now = new Date();
@@ -88,7 +72,7 @@ export default function Board() {
     weekEnd.setDate(weekEnd.getDate() + 7);
     const active = FILTERS.find((f) => f.id === filter);
 
-    return liveEvents.filter((e) => {
+    return events.filter((e) => {
       if (e.status !== "Approved" && e.status !== "Cancelled") return false;
       if (!isUpcoming(e, now)) return false;
       if (active?.categories && !active.categories.includes(e.category)) return false;
@@ -99,7 +83,7 @@ export default function Board() {
       }
       return true;
     }).sort((a, b) => `${a.date}T${a.startTime}`.localeCompare(`${b.date}T${b.startTime}`));
-  }, [filter, liveEvents]);
+  }, [filter, events]);
 
   // Group by day for the "Thursday / 3 Dec" headings.
   const byDay = useMemo(() => {
@@ -119,21 +103,12 @@ export default function Board() {
           <p className="text-xs font-semibold tracking-[0.18em] uppercase opacity-90">
             NUMed Student&nbsp;Association
           </p>
-          {boardSession ? (
-            <Link
-              href="/my-events"
-              className="shrink-0 whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-bold text-navy"
-            >
-              My events
-            </Link>
-          ) : (
-            <Link
-              href="/societies"
-              className="shrink-0 whitespace-nowrap rounded-full border border-white/60 px-4 py-2 text-sm font-semibold"
-            >
-              For societies
-            </Link>
-          )}
+          <Link
+            href="/societies"
+            className="shrink-0 whitespace-nowrap rounded-full border border-white/60 px-4 py-2 text-sm font-semibold"
+          >
+            For societies
+          </Link>
         </div>
         <h1 className="mt-3 text-3xl font-extrabold">NUMed Events</h1>
       </header>
@@ -244,18 +219,18 @@ export default function Board() {
                                 </svg>
                                 {time12(e.startTime)}
                               </p>
-                            <p className="mt-1 flex items-center gap-1.5 text-sm text-secondary">
-                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0">
-                                <path d="M12 21s-7-5.1-7-11a7 7 0 1 1 14 0c0 5.9-7 11-7 11Z" />
-                                <circle cx="12" cy="10" r="2.5" />
-                              </svg>
-                              {e.venue}
-                            </p>
-                            {e.rescheduledFrom && isRecentReschedule(e) && (
-                              <p className="mt-1 text-sm font-semibold text-[#8A4B00]">
-                                Moved from {dayLabel(e.rescheduledFrom).rest}
+                              <p className="mt-1 flex items-center gap-1.5 text-sm text-secondary">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0">
+                                  <path d="M12 21s-7-5.1-7-11a7 7 0 1 1 14 0c0 5.9-7 11-7 11Z" />
+                                  <circle cx="12" cy="10" r="2.5" />
+                                </svg>
+                                {e.venue}
                               </p>
-                            )}
+                              {e.rescheduledFrom && isRecentReschedule(e) && (
+                                <p className="mt-1 text-sm font-semibold text-[#8A4B00]">
+                                  Moved from {dayLabel(e.rescheduledFrom).rest}
+                                </p>
+                              )}
                             </>
                           )}
                         </div>
@@ -274,8 +249,6 @@ export default function Board() {
           collected. Questions? Contact the Student Association.
         </p>
       </main>
-
-      <FloatingAddEvent />
     </div>
   );
 }

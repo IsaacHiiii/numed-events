@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CATEGORY_STYLES, POSTER_COLOURS, type Event } from "@/lib/events";
 import { getAdminSession, setAdminSession, type AdminSession } from "@/lib/session";
-import { getAllEvents, upsertEvent } from "@/lib/store";
+import { loadAdminEventsAction, submitEventAction } from "@/app/actions";
 
 type Tab = "Pending" | "Approved" | "Rejected";
 
@@ -41,8 +41,8 @@ export default function AdminDashboard() {
   const [reason, setReason] = useState("");
   const [error, setError] = useState("");
 
-  function refresh() {
-    setEvents(getAllEvents());
+  async function refresh() {
+    setEvents(await loadAdminEventsAction());
   }
 
   useEffect(() => {
@@ -56,21 +56,21 @@ export default function AdminDashboard() {
     setReady(true);
   }, [router]);
 
-  function approve(id: string) {
+  async function approve(id: string) {
     const ev = events.find((e) => e.id === id);
     if (!ev) return;
-    upsertEvent({ ...ev, status: "Approved", rejectionReason: undefined });
+    await submitEventAction({ ...ev, status: "Approved", rejectionReason: undefined });
     refresh();
   }
 
-  function sendRejection() {
+  async function sendRejection() {
     const ev = events.find((e) => e.id === rejectingId);
     if (!ev) return;
     if (!reason.trim()) {
       setError("Write a short reason so the society knows what to fix.");
       return;
     }
-    upsertEvent({ ...ev, status: "Rejected", rejectionReason: reason.trim() });
+    await submitEventAction({ ...ev, status: "Rejected", rejectionReason: reason.trim() });
     setRejectingId(null);
     setReason("");
     setError("");
