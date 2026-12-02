@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { CATEGORY_STYLES, EVENTS, POSTER_COLOURS, type Category, type Event } from "@/lib/events";
 import { getAllEvents } from "@/lib/store";
+import { getSession, type Session } from "@/lib/session";
 import { FloatingAddEvent } from "@/components/floating-add";
 
 const FILTERS: {
@@ -59,8 +60,9 @@ function initials(society: string): string {
 export default function Board() {
   const [filter, setFilter] = useState("all");
   const [liveEvents, setLiveEvents] = useState<Event[]>(EVENTS);
+  const [boardSession, setBoardSession] = useState<Session | null>(null);
 
-  // Pick up events submitted/edited in the demo store (stage 2); falls back to seed data.
+  // Pick up events submitted/edited in the demo store (stage 2), and the login session.
   useEffect(() => {
     const stored = getAllEvents();
     if (stored.length) {
@@ -68,6 +70,10 @@ export default function Board() {
       for (const e of stored) byId.set(e.id, e);
       setLiveEvents([...byId.values()]);
     }
+    setBoardSession(getSession());
+    const onFocus = () => setBoardSession(getSession());
+    window.addEventListener("focus", onFocus);
+    return () => window.removeEventListener("focus", onFocus);
   }, []);
 
   const shown = useMemo(() => {
@@ -108,12 +114,21 @@ export default function Board() {
           <p className="text-xs font-semibold tracking-[0.18em] uppercase opacity-90">
             NUMed Student&nbsp;Association
           </p>
-          <Link
-            href="/societies"
-            className="shrink-0 whitespace-nowrap rounded-full border border-white/60 px-4 py-2 text-sm font-semibold"
-          >
-            For societies
-          </Link>
+          {boardSession ? (
+            <Link
+              href="/my-events"
+              className="shrink-0 whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-bold text-navy"
+            >
+              {boardSession.society}
+            </Link>
+          ) : (
+            <Link
+              href="/societies"
+              className="shrink-0 whitespace-nowrap rounded-full border border-white/60 px-4 py-2 text-sm font-semibold"
+            >
+              For societies
+            </Link>
+          )}
         </div>
         <h1 className="mt-3 text-3xl font-extrabold">NUMed Events</h1>
       </header>

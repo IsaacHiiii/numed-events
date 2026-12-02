@@ -1,10 +1,12 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { getSession, type Session } from "@/lib/session";
 
 export function FloatingAddEvent() {
   const [session, setSession] = useState<Session | null>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     setSession(getSession());
@@ -17,9 +19,9 @@ export function FloatingAddEvent() {
       window.removeEventListener("focus", onFocus);
       window.removeEventListener("pageshow", onShow);
     };
-  }, []);
+  }, [pathname]);
 
-  if (!session) return null;
+  if (!session || pathname?.startsWith("/societies")) return null;
 
   return (
     <a
