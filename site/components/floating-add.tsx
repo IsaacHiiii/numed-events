@@ -8,9 +8,15 @@ export function FloatingAddEvent() {
 
   useEffect(() => {
     setSession(getSession());
+    // Re-check on both focus (desktop) and pageshow (bfcache restores on phone back-gesture)
     const onFocus = () => setSession(getSession());
+    const onShow = () => setSession(getSession());
     window.addEventListener("focus", onFocus);
-    return () => window.removeEventListener("focus", onFocus);
+    window.addEventListener("pageshow", onShow);
+    return () => {
+      window.removeEventListener("focus", onFocus);
+      window.removeEventListener("pageshow", onShow);
+    };
   }, []);
 
   if (!session) return null;

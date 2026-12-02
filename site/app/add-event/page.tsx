@@ -70,6 +70,14 @@ export default function AddEvent() {
   const [stepDone, setStepDone] = useState(0);
   const [error, setError] = useState("");
   const [editId, setEditId] = useState<string | null>(null);
+  const [edited, setEdited] = useState(false);
+  const [dirty, setDirty] = useState(false);
+
+  // Any draft change marks the form dirty so we can warn before leaving unsaved.
+  function setDraftDirty(updates: Partial<Draft>) {
+    setDraft((d) => ({ ...d, ...updates }));
+    setDirty(true);
+  }
   const fileRef = useRef<HTMLInputElement>(null);
   const [fileName, setFileName] = useState("");
 
@@ -169,6 +177,8 @@ export default function AddEvent() {
       submittedAt: new Date().toISOString(),
     };
     upsertEvent(event);
+    setEdited(!!editId);
+    setDirty(false);
     setPhase("done");
   }
 
@@ -182,7 +192,14 @@ export default function AddEvent() {
     <div className="mx-auto min-h-screen w-full max-w-[720px] bg-white">
       {/* Header */}
       <div className="sticky top-0 z-10 flex items-center gap-3 border-b border-line bg-white px-4 py-3">
-        <button onClick={() => router.back()} aria-label="Back" className="text-ink">
+        <button
+          onClick={() => {
+            if (dirty && !confirm("You have unsaved changes. Leave without saving?")) return;
+            router.back();
+          }}
+          aria-label="Back"
+          className="text-ink"
+        >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
             <path d="M15 5l-7 7 7 7" />
           </svg>
@@ -340,10 +357,22 @@ export default function AddEvent() {
               <path d="M4 12.5l5 5L20 6.5" />
             </svg>
           </div>
-          <h1 className="mt-6 text-3xl font-extrabold">Event submitted!</h1>
+          <h1 className="mt-6 text-3xl font-extrabold">
+            {edited ? "Edit saved!" : "Event submitted!"}
+          </h1>
           <p className="mt-3 text-lg text-secondary">
-            Your event is now <span className="font-bold text-ink">waiting for SA approval</span>.
-            You'll see its status in My events, and SA's reason there if anything needs fixing.
+            {edited ? (
+              <>
+                Your changes are saved and the event is{" "}
+                <span className="font-bold text-ink">waiting for SA approval again</span>. You'll
+                see its status in My events.
+              </>
+            ) : (
+              <>
+                Your event is now <span className="font-bold text-ink">waiting for SA approval</span>.
+                You'll see its status in My events, and SA's reason there if anything needs fixing.
+              </>
+            )}
           </p>
           <Link
             href="/my-events"
@@ -380,7 +409,7 @@ export default function AddEvent() {
             id="f-title"
             value={draft.title}
             maxLength={100}
-            onChange={(e) => setDraft({ ...draft, title: e.target.value })}
+            onChange={(e) => setDraftDirty({ ...draft, title: e.target.value })}
             className={field}
           />
 
@@ -388,7 +417,7 @@ export default function AddEvent() {
           <select
             id="f-category"
             value={draft.category}
-            onChange={(e) => setDraft({ ...draft, category: e.target.value as Category })}
+            onChange={(e) => setDraftDirty({ ...draft, category: e.target.value as Category })}
             className={field}
           >
             {CATEGORIES.map((c) => (
@@ -403,7 +432,7 @@ export default function AddEvent() {
                 id="f-date"
                 type="date"
                 value={draft.date}
-                onChange={(e) => setDraft({ ...draft, date: e.target.value })}
+                onChange={(e) => setDraftDirty({ ...draft, date: e.target.value })}
                 className={field}
               />
             </div>
@@ -413,7 +442,7 @@ export default function AddEvent() {
                 id="f-start"
                 type="time"
                 value={draft.startTime}
-                onChange={(e) => setDraft({ ...draft, startTime: e.target.value })}
+                onChange={(e) => setDraftDirty({ ...draft, startTime: e.target.value })}
                 className={field}
               />
             </div>
@@ -423,7 +452,7 @@ export default function AddEvent() {
                 id="f-end"
                 type="time"
                 value={draft.endTime}
-                onChange={(e) => setDraft({ ...draft, endTime: e.target.value })}
+                onChange={(e) => setDraftDirty({ ...draft, endTime: e.target.value })}
                 className={field}
               />
             </div>
@@ -433,7 +462,7 @@ export default function AddEvent() {
           <input
             id="f-venue"
             value={draft.venue}
-            onChange={(e) => setDraft({ ...draft, venue: e.target.value })}
+            onChange={(e) => setDraftDirty({ ...draft, venue: e.target.value })}
             className={field}
           />
 
@@ -442,14 +471,14 @@ export default function AddEvent() {
             id="f-fee"
             value={draft.fee}
             placeholder="Free, or e.g. RM 5"
-            onChange={(e) => setDraft({ ...draft, fee: e.target.value })}
+            onChange={(e) => setDraftDirty({ ...draft, fee: e.target.value })}
             className={field}
           />
 
           <p className="mt-5 font-bold">Do people need to register?</p>
           <div className="mt-2 flex gap-3">
             <button
-              onClick={() => setDraft({ ...draft, hasRegistration: true })}
+              onClick={() => setDraftDirty({ ...draft, hasRegistration: true })}
               className={`flex-1 rounded-[12px] border py-3 font-bold ${
                 draft.hasRegistration ? "border-navy bg-[#E2EBF8] text-navy" : "border-line text-ink"
               }`}
@@ -457,7 +486,7 @@ export default function AddEvent() {
               Yes, via a form
             </button>
             <button
-              onClick={() => setDraft({ ...draft, hasRegistration: false, registration: "" })}
+              onClick={() => setDraftDirty({ ...draft, hasRegistration: false, registration: "" })}
               className={`flex-1 rounded-[12px] border py-3 font-bold ${
                 !draft.hasRegistration ? "border-navy bg-[#E2EBF8] text-navy" : "border-line text-ink"
               }`}
@@ -474,7 +503,7 @@ export default function AddEvent() {
                 type="url"
                 value={draft.registration}
                 placeholder="https://forms.gle/…"
-                onChange={(e) => setDraft({ ...draft, registration: e.target.value })}
+                onChange={(e) => setDraftDirty({ ...draft, registration: e.target.value })}
                 className={field}
               />
               <p className="mt-2 flex items-center gap-1.5 text-sm text-[#1F6B40]">
@@ -493,7 +522,7 @@ export default function AddEvent() {
             maxLength={1000}
             value={draft.description}
             placeholder="What it is, who it's for and what to bring."
-            onChange={(e) => setDraft({ ...draft, description: e.target.value })}
+            onChange={(e) => setDraftDirty({ ...draft, description: e.target.value })}
             className={field}
           />
 
