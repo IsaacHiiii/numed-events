@@ -1,22 +1,28 @@
 {
   "app": {
     "[project]/app/_not-found/page": [
-      "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/a2aea458f87239a6-s.p.0d6uxphrjh5i7.woff2"
     ],
     "[project]/app/add-event/page": [
-      "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/a2aea458f87239a6-s.p.0d6uxphrjh5i7.woff2"
+    ],
+    "[project]/app/admin/login/page": [
+      "static/media/a2aea458f87239a6-s.p.0d6uxphrjh5i7.woff2"
+    ],
+    "[project]/app/admin/page": [
+      "static/media/a2aea458f87239a6-s.p.0d6uxphrjh5i7.woff2"
     ],
     "[project]/app/event/[id]/page": [
-      "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/a2aea458f87239a6-s.p.0d6uxphrjh5i7.woff2"
     ],
     "[project]/app/my-events/page": [
-      "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/a2aea458f87239a6-s.p.0d6uxphrjh5i7.woff2"
     ],
     "[project]/app/page": [
-      "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/a2aea458f87239a6-s.p.0d6uxphrjh5i7.woff2"
     ],
     "[project]/app/societies/page": [
-      "static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2"
+      "static/media/a2aea458f87239a6-s.p.0d6uxphrjh5i7.woff2"
     ]
   },
   "appUsingSizeAdjust": true,

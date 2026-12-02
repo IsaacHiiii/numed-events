@@ -2,6 +2,8 @@
   "/_global-error/page": "/_global-error",
   "/_not-found/page": "/_not-found",
   "/add-event/page": "/add-event",
+  "/admin/login/page": "/admin/login",
+  "/admin/page": "/admin",
   "/event/[id]/page": "/event/[id]",
   "/favicon.ico/route": "/favicon.ico",
   "/my-events/page": "/my-events",

@@ -17,6 +17,28 @@ export const ALLOWLIST: Record<string, string> = {
 
 const SESSION_KEY = "numed_session";
 
+// SA admin emails until SA sends the real list (stage 6).
+export const ADMINS: Record<string, string> = {
+  "admin1@numed-example.edu.my": "SA Admin 1",
+  "admin2@numed-example.edu.my": "SA Admin 2",
+  "sa@numed-example.edu.my": "Student Association",
+};
+
+export type AdminSession = { email: string; name: string };
+
+const ADMIN_KEY = "numed_admin_session";
+
+export function getAdminSession(): AdminSession | null {
+  if (typeof window === "undefined") return null;
+  const raw = localStorage.getItem(ADMIN_KEY);
+  return raw ? (JSON.parse(raw) as AdminSession) : null;
+}
+
+export function setAdminSession(session: AdminSession | null) {
+  if (session) localStorage.setItem(ADMIN_KEY, JSON.stringify(session));
+  else localStorage.removeItem(ADMIN_KEY);
+}
+
 export function getSession(): Session | null {
   if (typeof window === "undefined") return null;
   const raw = localStorage.getItem(SESSION_KEY);

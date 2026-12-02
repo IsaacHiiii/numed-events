@@ -1,5 +1,7 @@
 {
   "/add-event/page": "app/add-event/page.js",
+  "/admin/login/page": "app/admin/login/page.js",
+  "/admin/page": "app/admin/page.js",
   "/event/[id]/page": "app/event/[id]/page.js",
   "/my-events/page": "app/my-events/page.js",
   "/page": "app/page.js",

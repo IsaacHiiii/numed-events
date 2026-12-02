@@ -803,6 +803,10 @@
     height: 72px;
   }
 
+  .h-\[84px\] {
+    height: 84px;
+  }
+
   .h-\[92px\] {
     height: 92px;
   }
@@ -841,6 +845,10 @@
 
   .w-\[72px\] {
     width: 72px;
+  }
+
+  .w-\[84px\] {
+    width: 84px;
   }
 
   .w-\[92px\] {
@@ -1029,6 +1037,10 @@
 
   .border-t-navy {
     border-top-color: var(--navy);
+  }
+
+  .bg-\[\#B42318\] {
+    background-color: #b42318;
   }
 
   .bg-\[\#E1F3E8\] {

@@ -1217,10 +1217,16 @@ const EVENTS = [
 "use strict";
 
 __turbopack_context__.s([
+    "ADMINS",
+    ()=>ADMINS,
     "ALLOWLIST",
     ()=>ALLOWLIST,
+    "getAdminSession",
+    ()=>getAdminSession,
     "getSession",
     ()=>getSession,
+    "setAdminSession",
+    ()=>setAdminSession,
     "setSession",
     ()=>setSession
 ]);
@@ -1234,6 +1240,22 @@ const ALLOWLIST = {
     "law@numed-example.edu.my": "Law Society"
 };
 const SESSION_KEY = "numed_session";
+const ADMINS = {
+    "admin1@numed-example.edu.my": "SA Admin 1",
+    "admin2@numed-example.edu.my": "SA Admin 2",
+    "sa@numed-example.edu.my": "Student Association"
+};
+const ADMIN_KEY = "numed_admin_session";
+function getAdminSession() {
+    if ("TURBOPACK compile-time truthy", 1) return null;
+    //TURBOPACK unreachable
+    ;
+    const raw = undefined;
+}
+function setAdminSession(session) {
+    if (session) localStorage.setItem(ADMIN_KEY, JSON.stringify(session));
+    else localStorage.removeItem(ADMIN_KEY);
+}
 function getSession() {
     if ("TURBOPACK compile-time truthy", 1) return null;
     //TURBOPACK unreachable
