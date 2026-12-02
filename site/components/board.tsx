@@ -116,9 +116,6 @@ export default function Board() {
           </Link>
         </div>
         <h1 className="mt-3 text-3xl font-extrabold">NUMed Events</h1>
-        <p className="mt-1 text-[15px] opacity-90">
-          Everything happening on campus, in one place
-        </p>
       </header>
 
       {/* List / Calendar tabs (Calendar arrives at stage 8) */}
