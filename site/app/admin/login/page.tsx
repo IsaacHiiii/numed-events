@@ -82,7 +82,7 @@ export default function AdminLogin() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin1@numed-example.edu.my"
+              placeholder="sa-demo@example.edu.my"
               className="mt-2 w-full rounded-[12px] border border-line px-4 py-3.5 text-lg outline-none focus:border-navy"
             />
             {error && (
@@ -96,6 +96,12 @@ export default function AdminLogin() {
             >
               Email me a login code
             </button>
+            <p className="mt-4 rounded-[12px] bg-page px-4 py-3 text-sm text-secondary">
+              <span className="font-bold text-ink">Demo account:</span>{" "}
+              <span className="font-semibold text-ink">sa-demo@example.edu.my</span> (SA Demo Admin)
+              or <span className="font-semibold text-ink">admin1@numed-example.edu.my</span> · code{" "}
+              <span className="font-bold text-ink">482913</span>
+            </p>
           </>
         ) : (
           <>

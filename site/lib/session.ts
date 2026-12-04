@@ -6,7 +6,9 @@
 export type Session = { email: string; society: string };
 
 // Fake allowlist until SA sends the real one (stage 6).
+// The first entry is the always-works demo account for testing.
 export const ALLOWLIST: Record<string, string> = {
+  "demo@example.edu.my": "Demo Society",
   "biomedsoc@numed-example.edu.my": "Biomedical Science Society",
   "sa@numed-example.edu.my": "Student Association",
   "sports@numed-example.edu.my": "Sports Club",
@@ -18,7 +20,9 @@ export const ALLOWLIST: Record<string, string> = {
 const SESSION_KEY = "numed_session";
 
 // SA admin emails until SA sends the real list (stage 6).
+// The first entry is the always-works demo admin account for testing.
 export const ADMINS: Record<string, string> = {
+  "sa-demo@example.edu.my": "SA Demo Admin",
   "admin1@numed-example.edu.my": "SA Admin 1",
   "admin2@numed-example.edu.my": "SA Admin 2",
   "sa@numed-example.edu.my": "Student Association",
