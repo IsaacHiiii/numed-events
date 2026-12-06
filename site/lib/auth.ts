@@ -6,9 +6,6 @@ function serverClient() {
   return createClient(url, key, { auth: { persistSession: false } });
 }
 
-// Fixed code for the always-works demo accounts (Isaac's request, stage 6).
-export const DEMO_CODE = "482913";
-
 export async function lookupSociety(email: string) {
   const { data } = await serverClient()
     .from("societies")

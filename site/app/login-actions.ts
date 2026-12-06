@@ -5,7 +5,6 @@
 
 import { revalidatePath } from "next/cache";
 import {
-  DEMO_CODE,
   clearLoginCode,
   createLoginCode,
   lookupAdmin,
@@ -25,8 +24,6 @@ export async function requestSocietyCodeAction(email: string): Promise<LoginResu
   if (!society) {
     return { ok: false, error: "This isn't a registered society email. Contact the Student Association to be added." };
   }
-  const isDemo = normalized === "demo@example.edu.my";
-  if (isDemo) return { ok: true, sentEmail: false, demo: true };
   return sendCode(normalized);
 }
 
@@ -36,8 +33,6 @@ export async function requestAdminCodeAction(email: string): Promise<LoginResult
   if (!admin) {
     return { ok: false, error: "This isn't an SA admin email. Contact the Student Association lead to be added." };
   }
-  const isDemo = normalized === "sa-demo@example.edu.my";
-  if (isDemo) return { ok: true, sentEmail: false, demo: true };
   return sendCode(normalized);
 }
 
@@ -61,10 +56,9 @@ export async function verifySocietyCodeAction(
   const normalized = email.trim().toLowerCase();
   const society = await lookupSociety(normalized);
   if (!society) return { ok: false, error: "This email isn't registered." };
-  const isDemo = normalized === "demo@example.edu.my";
-  const valid = isDemo ? code === DEMO_CODE : await verifyLoginCode(normalized, code);
+  const valid = await verifyLoginCode(normalized, code);
   if (!valid) return { ok: false, error: "That code isn't right (or it expired). Check it and try again." };
-  if (!isDemo) await clearLoginCode(normalized);
+  await clearLoginCode(normalized);
   return { ok: true, society: society.name };
 }
 
@@ -75,9 +69,8 @@ export async function verifyAdminCodeAction(
   const normalized = email.trim().toLowerCase();
   const admin = await lookupAdmin(normalized);
   if (!admin) return { ok: false, error: "This email isn't registered." };
-  const isDemo = normalized === "sa-demo@example.edu.my";
-  const valid = isDemo ? code === DEMO_CODE : await verifyLoginCode(normalized, code);
+  const valid = await verifyLoginCode(normalized, code);
   if (!valid) return { ok: false, error: "That code isn't right (or it expired). Check it and try again." };
-  if (!isDemo) await clearLoginCode(normalized);
+  await clearLoginCode(normalized);
   return { ok: true, name: admin.name };
 }

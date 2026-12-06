@@ -97,7 +97,7 @@ export default function SocietyLogin() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="demo@example.edu.my"
+              placeholder="your society email"
               className="mt-2 w-full rounded-[12px] border border-line px-4 py-3.5 text-lg outline-none focus:border-navy"
             />
             {error && (
@@ -112,12 +112,7 @@ export default function SocietyLogin() {
             >
               {busy ? "Sending…" : "Email me a login code"}
             </button>
-            <p className="mt-4 rounded-[12px] bg-page px-4 py-3 text-sm text-secondary">
-              <span className="font-bold text-ink">Demo account:</span>{" "}
-              <span className="font-semibold text-ink">demo@example.edu.my</span> (Demo Society) or{" "}
-              <span className="font-semibold text-ink">biomedsoc@numed-example.edu.my</span> · code{" "}
-              <span className="font-bold text-ink">482913</span> for the demo account
-            </p>
+            
           </>
         ) : (
           <>
