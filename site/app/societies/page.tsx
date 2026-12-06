@@ -112,6 +112,10 @@ export default function SocietyLogin() {
             >
               {busy ? "Sending…" : "Email me a login code"}
             </button>
+            <p className="mt-4 rounded-[12px] bg-page px-4 py-3 text-sm text-secondary">
+              Demo account: <span className="font-semibold text-ink">{process.env.DEMO_SOCIETY_EMAIL}</span> ·
+              code <span className="font-bold text-ink">{process.env.DEMO_CODE}</span> (no email sent)
+            </p>
             
           </>
         ) : (
