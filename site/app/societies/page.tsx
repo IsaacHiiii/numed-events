@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ALLOWLIST, setSession } from "@/lib/session";
+import { setSession } from "@/lib/session";
+import { requestSocietyCodeAction, verifySocietyCodeAction } from "@/app/login-actions";
 
 export default function SocietyLogin() {
   const router = useRouter();
@@ -11,28 +12,39 @@ export default function SocietyLogin() {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [code, setCode] = useState<string[]>(Array(6).fill(""));
-  // Fake fixed code until real email codes arrive at stage 6.
-  const fakeCode = "482913";
+  const [busy, setBusy] = useState(false);
 
-  function sendCode() {
-    const normalized = email.trim().toLowerCase();
-    if (!ALLOWLIST[normalized]) {
-      setError("This isn't a registered society email. Contact the Student Association to be added.");
-      return;
+  async function sendCode() {
+    setBusy(true);
+    try {
+      const result = await requestSocietyCodeAction(email);
+      if (!result.ok) {
+        setError(result.error);
+        return;
+      }
+      setError("");
+      setStep("code");
+    } finally {
+      setBusy(false);
     }
-    setError("");
-    setStep("code");
-    // shortcut: no email is actually sent in stage 2; the code is shown on screen, stage 6 emails it
   }
 
-  function login(finalCode?: string) {
-    if ((finalCode ?? code.join("")) !== fakeCode) {
-      setError("That code isn't right. Check it and try again.");
-      return;
+  async function login(finalCode?: string) {
+    const submitted = finalCode ?? code.join("");
+    if (submitted.length < 6) return;
+    setBusy(true);
+    try {
+      const result = await verifySocietyCodeAction(email, submitted);
+      if (!result.ok) {
+        setError(result.error);
+        return;
+      }
+      setError("");
+      setSession({ email: email.trim().toLowerCase(), society: result.society });
+      router.push("/my-events");
+    } finally {
+      setBusy(false);
     }
-    setError("");
-    setSession({ email: email.trim().toLowerCase(), society: ALLOWLIST[email.trim().toLowerCase()] });
-    router.push("/my-events");
   }
 
   function onCodeChange(i: number, value: string) {
@@ -95,15 +107,16 @@ export default function SocietyLogin() {
             )}
             <button
               onClick={sendCode}
-              className="mt-5 w-full rounded-[14px] bg-navy py-4 text-lg font-bold text-white"
+              disabled={busy}
+              className="mt-5 w-full rounded-[14px] bg-navy py-4 text-lg font-bold text-white disabled:opacity-60"
             >
-              Email me a login code
+              {busy ? "Sending…" : "Email me a login code"}
             </button>
             <p className="mt-4 rounded-[12px] bg-page px-4 py-3 text-sm text-secondary">
-              <span className="font-bold text-ink">Demo accounts:</span>{" "}
+              <span className="font-bold text-ink">Demo account:</span>{" "}
               <span className="font-semibold text-ink">demo@example.edu.my</span> (Demo Society) or{" "}
               <span className="font-semibold text-ink">biomedsoc@numed-example.edu.my</span> · code{" "}
-              <span className="font-bold text-ink">482913</span>
+              <span className="font-bold text-ink">482913</span> for the demo account
             </p>
           </>
         ) : (
@@ -134,16 +147,12 @@ export default function SocietyLogin() {
                 {error}
               </p>
             )}
-            {/* shortcut: demo code shown on screen; stage 6 sends real codes by email */}
-            <p className="mt-4 rounded-[12px] bg-[#FCEFD9] px-4 py-3 text-[15px] text-[#8A4B00]">
-              <span className="font-bold">Demo only:</span> no email is sent yet. The code is{" "}
-              <span className="font-bold">{fakeCode}</span> (real email codes arrive in stage 6).
-            </p>
             <button
               onClick={() => login()}
-              className="mt-5 w-full rounded-[14px] bg-navy py-4 text-lg font-bold text-white"
+              disabled={busy}
+              className="mt-5 w-full rounded-[14px] bg-navy py-4 text-lg font-bold text-white disabled:opacity-60"
             >
-              Log in
+              {busy ? "Checking…" : "Log in"}
             </button>
 
             <div className="mt-6 flex items-start gap-3 rounded-[12px] bg-page px-4 py-4 text-[15px] text-secondary">
@@ -153,7 +162,7 @@ export default function SocietyLogin() {
               </svg>
               <p>
                 Can't find it? Check your <span className="font-bold">Junk</span> folder.{" "}
-                <button onClick={() => sendCode()} className="font-semibold text-navy underline">
+                <button onClick={() => sendCode()} disabled={busy} className="font-semibold text-navy underline">
                   Send a new code
                 </button>
               </p>

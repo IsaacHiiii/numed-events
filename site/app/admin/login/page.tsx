@@ -3,10 +3,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ADMINS, setAdminSession } from "@/lib/session";
-
-// Same fake two-step login as the society flow; real email codes arrive at stage 6.
-const FAKE_CODE = "482913";
+import { setAdminSession } from "@/lib/session";
+import { requestAdminCodeAction, verifyAdminCodeAction } from "@/app/login-actions";
 
 export default function AdminLogin() {
   const router = useRouter();
@@ -14,24 +12,39 @@ export default function AdminLogin() {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [code, setCode] = useState<string[]>(Array(6).fill(""));
+  const [busy, setBusy] = useState(false);
 
-  function sendCode() {
-    if (!ADMINS[email.trim().toLowerCase()]) {
-      setError("This isn't an SA admin email. Contact the Student Association lead to be added.");
-      return;
+  async function sendCode() {
+    setBusy(true);
+    try {
+      const result = await requestAdminCodeAction(email);
+      if (!result.ok) {
+        setError(result.error);
+        return;
+      }
+      setError("");
+      setStep("code");
+    } finally {
+      setBusy(false);
     }
-    setError("");
-    setStep("code");
   }
 
-  function login(finalCode?: string) {
-    if ((finalCode ?? code.join("")) !== FAKE_CODE) {
-      setError("That code isn't right. Check it and try again.");
-      return;
+  async function login(finalCode?: string) {
+    const submitted = finalCode ?? code.join("");
+    if (submitted.length < 6) return;
+    setBusy(true);
+    try {
+      const result = await verifyAdminCodeAction(email, submitted);
+      if (!result.ok) {
+        setError(result.error);
+        return;
+      }
+      setError("");
+      setAdminSession({ email: email.trim().toLowerCase(), name: result.name });
+      router.push("/admin");
+    } finally {
+      setBusy(false);
     }
-    setError("");
-    setAdminSession({ email: email.trim().toLowerCase(), name: ADMINS[email.trim().toLowerCase()] });
-    router.push("/admin");
   }
 
   function onCodeChange(i: number, value: string) {
@@ -92,15 +105,16 @@ export default function AdminLogin() {
             )}
             <button
               onClick={sendCode}
-              className="mt-5 w-full rounded-[14px] bg-navy py-4 text-lg font-bold text-white"
+              disabled={busy}
+              className="mt-5 w-full rounded-[14px] bg-navy py-4 text-lg font-bold text-white disabled:opacity-60"
             >
-              Email me a login code
+              {busy ? "Sending…" : "Email me a login code"}
             </button>
             <p className="mt-4 rounded-[12px] bg-page px-4 py-3 text-sm text-secondary">
               <span className="font-bold text-ink">Demo account:</span>{" "}
               <span className="font-semibold text-ink">sa-demo@example.edu.my</span> (SA Demo Admin)
               or <span className="font-semibold text-ink">admin1@numed-example.edu.my</span> · code{" "}
-              <span className="font-bold text-ink">482913</span>
+              <span className="font-bold text-ink">482913</span> for the demo account
             </p>
           </>
         ) : (
@@ -133,14 +147,11 @@ export default function AdminLogin() {
             )}
             <button
               onClick={() => login()}
-              className="mt-5 w-full rounded-[14px] bg-navy py-4 text-lg font-bold text-white"
+              disabled={busy}
+              className="mt-5 w-full rounded-[14px] bg-navy py-4 text-lg font-bold text-white disabled:opacity-60"
             >
-              Log in
+              {busy ? "Checking…" : "Log in"}
             </button>
-            <p className="mt-4 rounded-[12px] bg-[#FCEFD9] px-4 py-3 text-[15px] text-[#8A4B00]">
-              <span className="font-bold">Demo only:</span> no email is sent yet. The code is{" "}
-              <span className="font-bold">{FAKE_CODE}</span> (real email codes arrive in stage 6).
-            </p>
           </>
         )}
       </div>
